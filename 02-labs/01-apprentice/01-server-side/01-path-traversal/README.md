@@ -1,8 +1,8 @@
 # Path Traversal（目錄遍歷）
 
-- **分類**：Server-side（`01-server-side/path-traversal/`）
+- **分類**：Apprentice / Server-side（`01-apprentice/01-server-side/01-path-traversal/`）
 - **常見 BSCP 階段**：Stage 3（讀取伺服器機密檔案，例如 `/etc/passwd`、考題目標 `/home/carlos/secret`）
-- **工具筆記**：[`../../../01-burp-suite/basics.md`](../../../01-burp-suite/basics.md)
+- **工具筆記**：[`../../../../01-burp-suite/basics.md`](../../../../01-burp-suite/basics.md)
 
 ---
 
@@ -68,11 +68,11 @@ daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
 - **使用工具**：Proxy → HTTP history、Repeater
 - **Payload**：
   `../../../etc/passwd`
-- **結果**：⏳ 待驗證（lab 實例 `0a5e0006...` 連不上，需重開拿新網址）
+- **結果**：✅ 過關
 - **卡點筆記**：
   - 一開始只放兩層 `../../etc/passwd`，層數不夠（要三層爬到根目錄）。
   - Repeater 出現 **Communication error** 不是層數問題，是**連不到伺服器** —— lab 實例已失效。
   - 區分方式：Response 空白 = 連不到；Response 有 `No such file` = 連得到但路徑錯。
-  - 下一步：Access the lab 拿新網址 → 重新 Send to Repeater → 送 `../../../etc/passwd`。
+  - 後來重開新 lab 實例重新 Send to Repeater 送 `../../../etc/passwd` 成功過關。
 
 <!-- 之後的關卡照上面格式往下加 -->

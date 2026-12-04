@@ -12,15 +12,20 @@ bscp-prep/                             # BSCP 認證備考知識庫根目錄
 ├── 01-burp-suite/                     # Burp Suite 工具操作筆記
 │   ├── basics.md                      # 基礎操作（Proxy / Repeater / Raw-Hex / GET-POST / 排查）
 │   └── pro-features.md                # BSCP 必備進階工具（Collaborator / Intruder / Scanner / Extensions）
-├── 02-labs/                           # PortSwigger Web Security Academy 解題紀錄
-│   ├── README.md                      # 全考點進度追蹤表與每關紀錄範本
-│   ├── 01-server-side/                # Server-side 漏洞
-│   │   ├── access-control/
-│   │   │   └── README.md
-│   │   └── path-traversal/
-│   │       └── README.md
-│   ├── 02-client-side/                # Client-side 漏洞
-│   └── 03-advanced/                   # Advanced 漏洞
+├── 02-labs/                           # PortSwigger Learning Path 解題紀錄
+│   ├── README.md                      # Learning Path 總進度追蹤表與每關紀錄範本
+│   ├── 01-apprentice/                 # Stage 1：Apprentice Learning Path
+│   │   ├── 01-server-side/            # Server-side vulnerabilities (8/15)
+│   │   │   ├── 01-path-traversal/
+│   │   │   ├── 02-access-control/
+│   │   │   ├── 03-authentication/
+│   │   │   └── 04-ssrf/
+│   │   ├── 02-client-side/            # Client-side vulnerabilities
+│   │   └── 03-advanced/               # Advanced vulnerabilities
+│   └── 02-practitioner/               # Stage 2：Practitioner Learning Path
+│       ├── 01-server-side/
+│       ├── 02-client-side/
+│       └── 03-advanced/
 ├── 03-methodology/                    # BSCP 實戰方法論與速查表
 │   ├── study-checklist.md             # 考試三階段觀察與檢查清單
 │   └── notes-cheatsheet.md            # 個人重點速查筆記（隨解題累積）
@@ -45,7 +50,7 @@ bscp-prep/                             # BSCP 認證備考知識庫根目錄
 | 階段 | 內容 | 入口 | 狀態 |
 | --- | --- | --- | --- |
 | 1. 工具熟練 | Burp Suite 基礎與 Pro 功能 | [`01-burp-suite/basics.md`](01-burp-suite/basics.md) / [`pro-features.md`](01-burp-suite/pro-features.md) | 進行中 |
-| 2. 系統刷題 | Web Security Academy（Apprentice → Practitioner） | [`02-labs/README.md`](02-labs/README.md) | 進行中（Path Traversal、Access Control） |
+| 2. 系統刷題 | Web Security Academy（Apprentice → Practitioner） | [`02-labs/README.md`](02-labs/README.md) | Apprentice Server-side 8/15（目前：SSRF） |
 | 3. 方法論沉澱 | 階段檢核表與個人速查筆記 | [`03-methodology/study-checklist.md`](03-methodology/study-checklist.md) / [`notes-cheatsheet.md`](03-methodology/notes-cheatsheet.md) | 建立中 |
 | 4. 實戰模擬 | Mystery Labs 與 Practice Exam（4hr 計時） | [`04-practice-exams/README.md`](04-practice-exams/README.md) | 未開始 |
 

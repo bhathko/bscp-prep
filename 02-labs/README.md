@@ -1,61 +1,55 @@
 # PortSwigger Web Security Academy 解題紀錄（BSCP）
 
-依 PortSwigger 官方分類分成 **Server-side**、**Client-side**、**Advanced** 三大類，每個主題一個資料夾（方便日後放截圖或筆記）。
+依 PortSwigger 官方 **Learning Path** 階段分層（`01-apprentice/` → `02-practitioner/`），各階段下再分成 **Server-side**、**Client-side**、**Advanced**，每個主題維持一個 `README.md`（集中放核心觀念、對照表與該階段所有關卡紀錄）。
 
 - Burp Suite 基礎操作：[`../01-burp-suite/basics.md`](../01-burp-suite/basics.md)
 - BSCP 進階功能：[`../01-burp-suite/pro-features.md`](../01-burp-suite/pro-features.md)
 
 ---
 
-## 主題進度清單
+## Stage 1：Apprentice Learning Path (`01-apprentice/`)
 
-### 01. Server-side Topics (`01-server-side/`)
+### 01. Server-side vulnerabilities（進度：8 / 15）
 
-| 主題 | 資料夾 | 常見 BSCP 階段 | 進度 |
-| --- | --- | --- | --- |
-| Path Traversal（目錄遍歷） | [`01-server-side/path-traversal/`](01-server-side/path-traversal/README.md) | Stage 3（讀檔） | 進行中 |
-| SQL Injection | `01-server-side/sql-injection/` | Stage 1 / 2 / 3 | 未開始 |
-| Authentication | `01-server-side/authentication/` | Stage 1 / 2 | 未開始 |
-| OS Command Injection | `01-server-side/os-command-injection/` | Stage 3 | 未開始 |
-| Business Logic Vulnerabilities | `01-server-side/business-logic/` | Stage 1 / 2 | 未開始 |
-| Information Disclosure | `01-server-side/information-disclosure/` | Stage 1 / 2 | 未開始 |
-| Access Control | [`01-server-side/access-control/`](01-server-side/access-control/README.md) | Stage 2 | 進行中 |
-| File Upload Vulnerabilities | `01-server-side/file-upload/` | Stage 3 | 未開始 |
-| Race Conditions | `01-server-side/race-conditions/` | Stage 1 / 2 | 未開始 |
-| SSRF | `01-server-side/ssrf/` | Stage 2 / 3 | 未開始 |
-| XXE Injection | `01-server-side/xxe/` | Stage 3 | 未開始 |
-| NoSQL Injection | `01-server-side/nosql-injection/` | Stage 1 / 2 | 未開始 |
-| API Testing | `01-server-side/api-testing/` | Stage 1 / 2 | 未開始 |
-| GraphQL API Vulnerabilities | `01-server-side/graphql/` | Stage 1 / 2 | 未開始 |
-| Web Cache Deception | `01-server-side/web-cache-deception/` | Stage 1 / 2 | 未開始 |
-| Web LLM Attacks | `01-server-side/web-llm-attacks/` | Stage 2 / 3 | 未開始 |
+| 順序 | 主題 | 關卡名稱（Learning Path） | 筆記資料夾 | 狀態 |
+| --- | --- | --- | --- | --- |
+| 1 | Path Traversal | File path traversal, simple case | [`01-path-traversal/`](01-apprentice/01-server-side/01-path-traversal/README.md) | ✅ 過關 |
+| 2 | Access Control | Unprotected admin functionality | [`02-access-control/`](01-apprentice/01-server-side/02-access-control/README.md) | ✅ 過關 |
+| 3 | Access Control | Unprotected admin functionality with unpredictable URL | [`02-access-control/`](01-apprentice/01-server-side/02-access-control/README.md) | ✅ 過關 |
+| 4 | Access Control | User role controlled by request parameter | [`02-access-control/`](01-apprentice/01-server-side/02-access-control/README.md) | ✅ 過關 |
+| 5 | Access Control | User ID controlled by request parameter, with unpredictable user IDs | [`02-access-control/`](01-apprentice/01-server-side/02-access-control/README.md) | ✅ 過關 |
+| 6 | Access Control | User ID controlled by request parameter with password disclosure | [`02-access-control/`](01-apprentice/01-server-side/02-access-control/README.md) | ✅ 過關 |
+| 7 | Authentication | Username enumeration via different responses | [`03-authentication/`](01-apprentice/01-server-side/03-authentication/README.md) | ✅ 過關 |
+| 8 | Authentication | 2FA simple bypass | [`03-authentication/`](01-apprentice/01-server-side/03-authentication/README.md) | ✅ 過關 |
+| 9 | SSRF | Basic SSRF against the local server | [`04-ssrf/`](01-apprentice/01-server-side/04-ssrf/README.md) | ⏳ 進行中 |
+| 10 | SSRF | Basic SSRF against another back-end system | [`04-ssrf/`](01-apprentice/01-server-side/04-ssrf/README.md) | ⬜ 未開始 |
+| 11 | File Upload | Remote code execution via web shell upload | `05-file-upload/` | ⬜ 未開始 |
+| 12 | File Upload | Web shell upload via Content-Type restriction bypass | `05-file-upload/` | ⬜ 未開始 |
+| 13 | OS Command Injection | OS command injection, simple case | `06-os-command-injection/` | ⬜ 未開始 |
+| 14 | SQL Injection | SQL injection vulnerability in WHERE clause allowing retrieval of hidden data | `07-sql-injection/` | ⬜ 未開始 |
+| 15 | SQL Injection | SQL injection vulnerability allowing login bypass | `07-sql-injection/` | ⬜ 未開始 |
 
-### 02. Client-side Topics (`02-client-side/`)
+### 02. Client-side vulnerabilities (`01-apprentice/02-client-side/`)
 
-| 主題 | 資料夾 | 常見 BSCP 階段 | 進度 |
-| --- | --- | --- | --- |
-| Cross-site Scripting (XSS) | `02-client-side/xss/` | Stage 1 / 2 | 未開始 |
-| Cross-site Request Forgery (CSRF) | `02-client-side/csrf/` | Stage 1 / 2 | 未開始 |
-| CORS | `02-client-side/cors/` | Stage 1 / 2 | 未開始 |
-| Clickjacking | `02-client-side/clickjacking/` | Stage 1 / 2 | 未開始 |
-| DOM-based Vulnerabilities | `02-client-side/dom-based/` | Stage 1 / 2 | 未開始 |
-| WebSockets | `02-client-side/websockets/` | Stage 1 / 2 | 未開始 |
+- 狀態：⬜ 未開始（進入 Client-side Learning Path 後依官方順序建立編號資料夾與清單）
 
-### 03. Advanced Topics (`03-advanced/`)
+### 03. Advanced vulnerabilities (`01-apprentice/03-advanced/`)
 
-| 主題 | 資料夾 | 常見 BSCP 階段 | 進度 |
-| --- | --- | --- | --- |
-| Insecure Deserialization | `03-advanced/insecure-deserialization/` | Stage 2 / 3 | 未開始 |
-| Server-side Template Injection (SSTI) | `03-advanced/ssti/` | Stage 3 | 未開始 |
-| Web Cache Poisoning | `03-advanced/web-cache-poisoning/` | Stage 1 / 2 | 未開始 |
-| HTTP Host Header Attacks | `03-advanced/host-header-attacks/` | Stage 1 / 2 | 未開始 |
-| HTTP Request Smuggling | `03-advanced/http-request-smuggling/` | Stage 1 / 2 | 未開始 |
-| OAuth Authentication | `03-advanced/oauth/` | Stage 1 / 2 | 未開始 |
-| JWT Attacks | `03-advanced/jwt/` | Stage 1 / 2 | 未開始 |
-| Prototype Pollution | `03-advanced/prototype-pollution/` | Stage 1 / 2 / 3 | 未開始 |
-| Essential Skills | `03-advanced/essential-skills/` | 通用 | 未開始 |
+- 狀態：⬜ 未開始（進入 Advanced Learning Path 後依官方順序建立編號資料夾與清單）
 
-> **新增主題步驟**：在對應分類下建立 `<topic-name>/README.md`（全小寫 kebab-case），再把上面表格的資料夾改成連結並更新進度。
+---
+
+## Stage 2：Practitioner Learning Path (`02-practitioner/`)
+
+> 完成 Apprentice 基礎路線後，進階刷 BSCP 考試主戰場（Practitioner 難度）：
+
+| 路線分類 | 資料夾 | 狀態 |
+| --- | --- | --- |
+| Server-side vulnerabilities | `02-practitioner/01-server-side/` | ⬜ 未開始 |
+| Client-side vulnerabilities | `02-practitioner/02-client-side/` | ⬜ 未開始 |
+| Advanced vulnerabilities | `02-practitioner/03-advanced/` | ⬜ 未開始 |
+
+> **新增主題步驟**：在對應階段與分類下建立 `<NN-topic-name>/README.md`（編號照 Learning Path 順序，全小寫 kebab-case），再更新上方進度表連結與狀態。
 
 ---
 

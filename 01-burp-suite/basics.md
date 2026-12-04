@@ -218,7 +218,7 @@ Burp 沒有像 Chrome DevTools 那樣的「Application → Cookies」分頁，Co
 
 ---
 
-## Communication error 排查（PortSwigger Lab）
+## Response 空白 / Communication error 排查（PortSwigger Lab）
 
 **Communication error = 連不到伺服器**，跟 payload（例如 `../` 幾層）**無關**，請求根本沒送到。
 
@@ -227,9 +227,11 @@ Burp 沒有像 Chrome DevTools 那樣的「Application → Cookies」分頁，Co
 
 常見原因與解法：
 
-1. **Repeater 分頁用到舊 lab 網址**（最常見）：PortSwigger 每次 Access the lab 會給新網址，舊的會失效。確認 Repeater 右上角 **Target 網址 == 瀏覽器網址列開頭那串**
-2. **瀏覽器也打不開 lab**（`ERR_HTTP2_PROTOCOL_ERROR` / This site can't be reached）→ lab 過期，回 PortSwigger 按 **Access the lab** 拿新網址，重新抓請求
-3. **Target 設定錯**：點右上角鉛筆，確認 **Port 443**、**Use HTTPS 打勾**
+1. **還沒真的送出或被攔住**：確認 Repeater 是否已按 **Send**，或 Proxy Intercept 開著忘記按 **Forward** 放行
+2. **Repeater 分頁用到舊 lab 網址**（最常見）：PortSwigger 每次 Access the lab 會給新網址，舊的會失效。確認 Repeater 右上角 **Target 網址 == 瀏覽器網址列開頭那串**
+3. **瀏覽器也打不開 lab**（`ERR_HTTP2_PROTOCOL_ERROR` / This site can't be reached）→ lab 過期，回 PortSwigger 按 **Access the lab** 拿新網址，重新抓請求
+4. **Target 設定錯**：點右上角鉛筆，確認 **Port 443**、**Use HTTPS 打勾**
+5. **HTTP/2 相容性異常**：在右側 **Inspector** 將協定從 **HTTP/2 切換為 HTTP/1** 再重送測試
 
 > 最乾淨的做法：在目前能連的 lab 重新操作 → HTTP history 右鍵 Send to Repeater（開全新分頁，Target 保證正確），舊分頁關掉。
 
@@ -238,5 +240,7 @@ Burp 沒有像 Chrome DevTools 那樣的「Application → Cookies」分頁，Co
 ## 相關連結
 
 - 漏洞筆記與解題紀錄：[`../02-labs/README.md`](../02-labs/README.md)
-- Path Traversal（目錄遍歷）筆記：[`../02-labs/01-server-side/path-traversal/README.md`](../02-labs/01-server-side/path-traversal/README.md)
-- Access Control（存取控制）筆記：[`../02-labs/01-server-side/access-control/README.md`](../02-labs/01-server-side/access-control/README.md)
+- Path Traversal（目錄遍歷）筆記：[`../02-labs/01-apprentice/01-server-side/01-path-traversal/README.md`](../02-labs/01-apprentice/01-server-side/01-path-traversal/README.md)
+- Access Control（存取控制）筆記：[`../02-labs/01-apprentice/01-server-side/02-access-control/README.md`](../02-labs/01-apprentice/01-server-side/02-access-control/README.md)
+- Authentication（身分驗證）筆記：[`../02-labs/01-apprentice/01-server-side/03-authentication/README.md`](../02-labs/01-apprentice/01-server-side/03-authentication/README.md)
+- SSRF（伺服器端請求偽造）筆記：[`../02-labs/01-apprentice/01-server-side/04-ssrf/README.md`](../02-labs/01-apprentice/01-server-side/04-ssrf/README.md)

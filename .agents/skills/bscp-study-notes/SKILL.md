@@ -23,11 +23,11 @@ description: >-
 | --- | --- |
 | Burp 基礎操作（Proxy / Repeater / Raw-Hex / Filter / 連線排查 / 常用快捷鍵） | `01-burp-suite/basics.md` |
 | Burp Pro 進階功能與外掛（Scanner / Collaborator / Intruder 進階 / BApp Extensions） | `01-burp-suite/pro-features.md` |
-| 單一漏洞主題的原理、繞過技巧、每關解題紀錄 | `02-labs/<category>/<topic-kebab-case>/README.md` |
+| 單一漏洞主題的原理、繞過技巧、每關解題紀錄 | `02-labs/<stage>/<category>/<NN-topic-kebab-case>/README.md` |
 | 跨主題的「看到什麼線索測什麼」、考前速查與三階段檢核 | `03-methodology/notes-cheatsheet.md`、`03-methodology/study-checklist.md` |
 | Mystery Labs 與 4 小時 Practice Exam 計時復盤 | `04-practice-exams/README.md`（單次詳細復盤另存 `YYYY-MM-DD-practice-XX.md`） |
 
-> 漏洞主題所屬分類（`01-server-side` / `02-client-side` / `03-advanced`）與資料夾名稱，以 `02-labs/README.md` 的主題進度清單為準。
+> 漏洞主題所屬階段（`01-apprentice` / `02-practitioner`）、分類（`01-server-side` / `02-client-side` / `03-advanced`）與編號資料夾名稱，以 `02-labs/README.md` 的 Learning Path 進度清單為準。
 
 ---
 
@@ -35,8 +35,8 @@ description: >-
 
 1. **先讀取目標檔案**：編輯前先確認現有結構與語氣，避免重複記錄或破壞排版。
 2. **建立新主題資料夾（如尚未建立）**：
-   - 在對應分類下建立 `02-labs/<category>/<topic>/README.md`。
-   - 開頭包含：分類、常見 BSCP 階段、工具筆記連結、核心觀念／判斷特徵、繞過技巧對照表（如適用）、以及 `## 解題紀錄`。
+   - 在對應階段與分類下建立 `02-labs/<stage>/<category>/<NN-topic>/README.md`（單一主題維持一個 `README.md`）。
+   - 開頭包含：分類、常見 BSCP 階段、工具筆記連結（注意深度為 `../../../../01-burp-suite/`）、核心觀念／判斷特徵、繞過技巧對照表（如適用）、以及 `## 解題紀錄`。
 3. **每關解題紀錄格式**（沿用 `02-labs/README.md` 範本）：
    ```markdown
    ### Lab N — Lab 名稱

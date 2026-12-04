@@ -15,8 +15,9 @@
 
 ## Stage 1 — 初始存取階段（Foothold）觀察清單
 
-- 登入、註冊、忘記密碼流程
-- Session / Cookie / Token 管理方式
+- 登入、註冊、忘記密碼流程（比對錯誤訊息／回應長度差異做 Username Enumeration；多階段登入 / 2FA 拿第一階段 Session 直測 `/my-account`）
+- Session / Cookie / Token 管理方式（區分 pre-auth Session、Session Fixation 與權限狀態）
+- 無合法帳號時的隱藏路徑偵察：前端 JS 搜尋（`redirect`、`account`、`dashboard`、`login2`）、未登入頁觸發 `302` / `?redirect=`、Forced Browsing（篩 `302`/`401`/`403`）、`/robots.txt` 與 `/sitemap.xml`
 - 前端互動功能（留言、搜尋、回饋表單等）
 - _（隨刷題補充你自己的關鍵觀察）_
 

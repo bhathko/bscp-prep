@@ -1,8 +1,8 @@
 # Access Control（存取控制）
 
-- **分類**：Server-side（`01-server-side/access-control/`）
+- **分類**：Apprentice / Server-side（`01-apprentice/01-server-side/02-access-control/`）
 - **常見 BSCP 階段**：Stage 2（Privilege Escalation，提權至 `administrator` 或存取管理員功能）
-- **工具筆記**：[`../../../01-burp-suite/basics.md`](../../../01-burp-suite/basics.md)
+- **工具筆記**：[`../../../../01-burp-suite/basics.md`](../../../../01-burp-suite/basics.md)
 
 ---
 
@@ -45,6 +45,17 @@
   2. 將請求送到 **Repeater**（或透過 Proxy Intercept / 瀏覽器 DevTools 修改），把角色 Cookie 改成管理員值（如 `Admin=true`）。
   3. 重送請求，確認頁面是否顯示 Admin panel 或可直接操作管理員功能。
 
+### 4. 水平越權 / IDOR（透過請求參數 `id` 存取他人帳號資料）
+
+- **觀察線索**：登入後存取個人頁面時，URL 帶有使用者識別參數（例如 `/my-account?id=wiener` 或 `/my-account?id=<GUID>`）。
+- **原理**：
+  - 後端直接依請求參數中的 `id` 查詢並回傳對應使用者的個人資料，卻未驗證該 `id` 是否屬於目前登入的 Session 擁有者（水平越權 / IDOR）。
+  - 即使改用難以猜測的 GUID/UUID，只要 GUID 在站內公開頁面（如文章作者連結）曝光，仍可直接替換參數讀取他人資料；若個人頁面的 HTML 原始碼還把密碼回填在輸入框中（如 `<input type="password" value="...">`），甚至會直接洩漏管理員密碼（演變成垂直越權）。
+- **測試手法**：
+  1. 觀察 `/my-account?id=...` 參數格式（一般帳號名稱或 GUID）。
+  2. 若為不可預測的 GUID，在站內公開頁面（例如部落格文章作者連結）尋找目標使用者的 GUID。
+  3. 將 `id` 換成目標帳號（如 `carlos` 或 `administrator`），檢查回應頁面與 HTML 原始碼是否有 API key、敏感資料或預填密碼。
+
 ---
 
 ## 常見弱點與檢測對照
@@ -54,12 +65,36 @@
 | Unprotected admin functionality（`robots.txt` 暴露） | `/robots.txt` 含有 `Disallow:` 敏感路徑 | 只隱藏路徑避免爬蟲收錄，後端沒檢查管理員權限 | 請求 `GET /robots.txt` 取出 `Disallow` 路徑後直接存取 |
 | Unprotected admin functionality（前端 JS / inline `<script>` 洩漏） | HTML 回應的 `<script>` 含有管理員判斷與導向網址 | 路徑雖不可預測，但導向邏輯寫在公開的前端程式碼且後端未驗權 | 檢視原始碼或 Burp Response 搜尋 `admin` / `href`，取出網址直接存取 |
 | User role controlled by cookie / parameter | 登入後 `Set-Cookie` 或參數出現 `Admin=false` 等權限旗標 | 伺服器直接信任用戶端可控的 Cookie／參數來驗證角色 | 修改 Cookie 值（如 `Admin=true`）重送請求測試是否直接提權 |
+| IDOR — Unpredictable user ID (GUID) | `/my-account?id=<GUID>`，且站內文章／連結帶有其他人的 GUID | 未檢查 `id` 與當前 Session 是否一致，且 GUID 在公開頁面外洩 | 從站內公開連結找到目標 GUID 後，替換 `/my-account?id=` 存取他人資料 |
+| IDOR — Password disclosure | `/my-account?id=administrator` 回應 HTML 含有密碼欄位 | 未檢查 `id` 權限，且表單直接把現有密碼值輸出在 HTML 中 | 將 `id` 改成 `administrator`，檢視 Response 原始碼取得密碼並登入後台 |
 
 <!-- 隨學習進度繼續補充其他 Access Control 類型 -->
 
 ---
 
 ## 解題紀錄
+
+### Lab 1 — Unprotected admin functionality
+
+- **難度**：Apprentice
+- **BSCP 階段關聯**：Stage 2 (PrivEsc)
+- **漏洞點**：`/robots.txt` 暴露隱藏管理員路徑
+- **防禦機制**：僅在 `robots.txt` 標記 `Disallow`，後端無權限檢查
+- **使用工具**：瀏覽器 / Proxy → HTTP history
+- **關鍵觀察 / Payload**：存取 `GET /robots.txt` 從 `Disallow:` 清單取得管理員 URL，直接造訪並刪除目標使用者。
+- **結果**：✅ 過關
+- **卡點筆記**：開題偵察優先看 `/robots.txt`。
+
+### Lab 2 — Unprotected admin functionality with unpredictable URL
+
+- **難度**：Apprentice
+- **BSCP 階段關聯**：Stage 2 (PrivEsc)
+- **漏洞點**：HTML inline `<script>` 洩漏隨機管理員路徑
+- **防禦機制**：使用不可預測的管理員 URL，但導向邏輯寫在公開的前端 JS 且後端無權限檢查
+- **使用工具**：瀏覽器 View Source / Proxy → HTTP history
+- **關鍵觀察 / Payload**：檢視網頁回應中的 inline `<script>` 判斷與導向邏輯，找出隱藏的管理員 URL 後直接造訪。
+- **結果**：✅ 過關
+- **卡點筆記**：`/robots.txt` 沒線索時，直接看 HTML 原始碼的 `<script>` 區塊。
 
 ### Lab 3 — User role controlled by request parameter
 
@@ -77,5 +112,27 @@
 - **卡點筆記**：
   - 一開始在 Burp 裡找不到像 Chrome DevTools Application 分頁的 Cookie 設定畫面，改從 HTTP history 檢查 `Set-Cookie`（Response）與 `Cookie`（Request）後順利定位。
   - 在 Repeater 裡可以直接**沿用同一個分頁**保留改好的 Cookie，只換第一行路徑逐步跟進（`/my-account` → `/admin` → `/admin/delete?username=carlos`），不需切回瀏覽器就能一路解完。
+
+### Lab 4 — User ID controlled by request parameter, with unpredictable user IDs
+
+- **難度**：Apprentice
+- **BSCP 階段關聯**：Stage 1 / Stage 2（水平越權 / IDOR）
+- **漏洞點**：`GET /my-account?id=<GUID>`
+- **防禦機制**：使用不可預測的 GUID 作為使用者 ID，但後端未驗證存取權限且 GUID 曝光於站內公開頁面
+- **使用工具**：瀏覽器 / Proxy → HTTP history / Repeater
+- **關鍵觀察 / Payload**：從站內公開頁面（如文章作者連結）取得目標使用者的 GUID，替換 `/my-account?id=` 參數讀取目標資料。
+- **結果**：✅ 過關
+- **卡點筆記**：_（已依截圖同步過關狀態，如有個人心得或卡點可再補充）_
+
+### Lab 5 — User ID controlled by request parameter with password disclosure
+
+- **難度**：Apprentice
+- **BSCP 階段關聯**：Stage 2 (PrivEsc)
+- **漏洞點**：`GET /my-account?id=administrator`（回應 HTML 預填密碼欄位）
+- **防禦機制**：後端未驗證 `id` 是否屬於目前使用者，且頁面直接輸出密碼值
+- **使用工具**：Proxy → HTTP history / Repeater
+- **關鍵觀察 / Payload**：將 `id` 改為 `administrator`，從回應原始碼取得管理員密碼後登入管理員帳號。
+- **結果**：✅ 過關
+- **卡點筆記**：_（已依截圖同步過關狀態，如有個人心得或卡點可再補充）_
 
 <!-- 過關後照 02-labs/README.md 範本格式往下加 -->
