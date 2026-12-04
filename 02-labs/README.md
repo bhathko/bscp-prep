@@ -9,7 +9,7 @@
 
 ## Stage 1：Apprentice Learning Path (`01-apprentice/`)
 
-### 01. Server-side vulnerabilities（進度：8 / 15）
+### 01. Server-side vulnerabilities（進度：10 / 15）
 
 | 順序 | 主題 | 關卡名稱（Learning Path） | 筆記資料夾 | 狀態 |
 | --- | --- | --- | --- | --- |
@@ -21,10 +21,10 @@
 | 6 | Access Control | User ID controlled by request parameter with password disclosure | [`02-access-control/`](01-apprentice/01-server-side/02-access-control/README.md) | ✅ 過關 |
 | 7 | Authentication | Username enumeration via different responses | [`03-authentication/`](01-apprentice/01-server-side/03-authentication/README.md) | ✅ 過關 |
 | 8 | Authentication | 2FA simple bypass | [`03-authentication/`](01-apprentice/01-server-side/03-authentication/README.md) | ✅ 過關 |
-| 9 | SSRF | Basic SSRF against the local server | [`04-ssrf/`](01-apprentice/01-server-side/04-ssrf/README.md) | ⏳ 進行中 |
-| 10 | SSRF | Basic SSRF against another back-end system | [`04-ssrf/`](01-apprentice/01-server-side/04-ssrf/README.md) | ⬜ 未開始 |
-| 11 | File Upload | Remote code execution via web shell upload | `05-file-upload/` | ⬜ 未開始 |
-| 12 | File Upload | Web shell upload via Content-Type restriction bypass | `05-file-upload/` | ⬜ 未開始 |
+| 9 | SSRF | Basic SSRF against the local server | [`04-ssrf/`](01-apprentice/01-server-side/04-ssrf/README.md) | ✅ 過關 |
+| 10 | SSRF | Basic SSRF against another back-end system | [`04-ssrf/`](01-apprentice/01-server-side/04-ssrf/README.md) | ✅ 過關 |
+| 11 | File Upload | Remote code execution via web shell upload | [`05-file-upload/`](01-apprentice/01-server-side/05-file-upload/README.md) | ⏳ 進行中 |
+| 12 | File Upload | Web shell upload via Content-Type restriction bypass | [`05-file-upload/`](01-apprentice/01-server-side/05-file-upload/README.md) | ⬜ 未開始 |
 | 13 | OS Command Injection | OS command injection, simple case | `06-os-command-injection/` | ⬜ 未開始 |
 | 14 | SQL Injection | SQL injection vulnerability in WHERE clause allowing retrieval of hidden data | `07-sql-injection/` | ⬜ 未開始 |
 | 15 | SQL Injection | SQL injection vulnerability allowing login bypass | `07-sql-injection/` | ⬜ 未開始 |

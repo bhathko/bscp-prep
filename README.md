@@ -15,11 +15,12 @@ bscp-prep/                             # BSCP 認證備考知識庫根目錄
 ├── 02-labs/                           # PortSwigger Learning Path 解題紀錄
 │   ├── README.md                      # Learning Path 總進度追蹤表與每關紀錄範本
 │   ├── 01-apprentice/                 # Stage 1：Apprentice Learning Path
-│   │   ├── 01-server-side/            # Server-side vulnerabilities (8/15)
+│   │   ├── 01-server-side/            # Server-side vulnerabilities (10/15)
 │   │   │   ├── 01-path-traversal/
 │   │   │   ├── 02-access-control/
 │   │   │   ├── 03-authentication/
-│   │   │   └── 04-ssrf/
+│   │   │   ├── 04-ssrf/
+│   │   │   └── 05-file-upload/
 │   │   ├── 02-client-side/            # Client-side vulnerabilities
 │   │   └── 03-advanced/               # Advanced vulnerabilities
 │   └── 02-practitioner/               # Stage 2：Practitioner Learning Path
@@ -50,7 +51,7 @@ bscp-prep/                             # BSCP 認證備考知識庫根目錄
 | 階段 | 內容 | 入口 | 狀態 |
 | --- | --- | --- | --- |
 | 1. 工具熟練 | Burp Suite 基礎與 Pro 功能 | [`01-burp-suite/basics.md`](01-burp-suite/basics.md) / [`pro-features.md`](01-burp-suite/pro-features.md) | 進行中 |
-| 2. 系統刷題 | Web Security Academy（Apprentice → Practitioner） | [`02-labs/README.md`](02-labs/README.md) | Apprentice Server-side 8/15（目前：SSRF） |
+| 2. 系統刷題 | Web Security Academy（Apprentice → Practitioner） | [`02-labs/README.md`](02-labs/README.md) | Apprentice Server-side 10/15（目前：File Upload） |
 | 3. 方法論沉澱 | 階段檢核表與個人速查筆記 | [`03-methodology/study-checklist.md`](03-methodology/study-checklist.md) / [`notes-cheatsheet.md`](03-methodology/notes-cheatsheet.md) | 建立中 |
 | 4. 實戰模擬 | Mystery Labs 與 Practice Exam（4hr 計時） | [`04-practice-exams/README.md`](04-practice-exams/README.md) | 未開始 |
 

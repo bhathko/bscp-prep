@@ -244,3 +244,4 @@ Burp 沒有像 Chrome DevTools 那樣的「Application → Cookies」分頁，Co
 - Access Control（存取控制）筆記：[`../02-labs/01-apprentice/01-server-side/02-access-control/README.md`](../02-labs/01-apprentice/01-server-side/02-access-control/README.md)
 - Authentication（身分驗證）筆記：[`../02-labs/01-apprentice/01-server-side/03-authentication/README.md`](../02-labs/01-apprentice/01-server-side/03-authentication/README.md)
 - SSRF（伺服器端請求偽造）筆記：[`../02-labs/01-apprentice/01-server-side/04-ssrf/README.md`](../02-labs/01-apprentice/01-server-side/04-ssrf/README.md)
+- File Upload（檔案上傳安全）筆記：[`../02-labs/01-apprentice/01-server-side/05-file-upload/README.md`](../02-labs/01-apprentice/01-server-side/05-file-upload/README.md)
